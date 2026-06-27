@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👑 СПЕЦ ДОНАТ | CITY-GRAD</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI','Arial',sans-serif}
+        :root{--dark-red:#1A0505;--dark-bg:#0D0202;--blood-red:#cc0000;--fire-red:#FF2244;--gold:#FFD700;--text-light:#F0E6E6;--text-muted:#882222;--card-bg:rgba(26,5,5,0.85);--border-glow:rgba(204,0,0,0.3)}
+        html{scroll-behavior:smooth}
+        body{background:var(--dark-bg);color:var(--text-light);min-height:100vh;overflow-x:hidden;background-image:radial-gradient(ellipse at 20% 80%,rgba(255,34,68,0.08) 0%,transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(255,34,68,0.05) 0%,transparent 50%),repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(74,18,18,0.08) 2px,rgba(74,18,18,0.08) 4px),repeating-linear-gradient(90deg,transparent,transparent 2px,rgba(74,18,18,0.08) 2px,rgba(74,18,18,0.08) 4px)}
+        body::before{content:'';position:fixed;top:50%;left:50%;width:600px;height:600px;transform:translate(-50%,-50%);background:radial-gradient(circle,rgba(255,34,68,0.04) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:0;animation:pulseGlow 4s ease-in-out infinite}
+        @keyframes pulseGlow{0%,100%{transform:translate(-50%,-50%) scale(1);opacity:0.5}50%{transform:translate(-50%,-50%) scale(1.2);opacity:1}}
+        .fire-container{position:fixed;bottom:0;left:0;width:100%;height:150px;z-index:0;pointer-events:none;overflow:hidden}
+        .fire{position:absolute;bottom:-10px;left:-50%;width:200%;height:100%;background:repeating-linear-gradient(90deg,transparent 0%,rgba(204,0,0,0.03) 25%,transparent 50%,rgba(255,26,26,0.05) 75%,transparent 100%);border-radius:50% 50% 0 0/30% 30% 0 0;animation:fireMove 8s ease-in-out infinite}
+        .fire:nth-child(1){animation-duration:6s;background:rgba(204,0,0,0.04);bottom:-20px}
+        .fire:nth-child(2){animation-duration:9s;animation-delay:-2s;background:rgba(204,0,0,0.03);bottom:-10px;height:120%}
+        .fire:nth-child(3){animation-duration:12s;animation-delay:-4s;background:rgba(255,26,26,0.02);bottom:-30px;height:140%}
+        @keyframes fireMove{0%,100%{transform:translateX(0) scaleY(1)}25%{transform:translateX(5%) scaleY(0.8)}50%{transform:translateX(10%) scaleY(1.2)}75%{transform:translateX(5%) scaleY(0.9)}}
+        .particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:hidden}
+        .particle{position:absolute;width:3px;height:3px;background:rgba(255,34,68,0.3);border-radius:50%;animation:floatParticle 15s infinite linear}
+        @keyframes floatParticle{0%{transform:translateY(100vh) translateX(0) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-100vh) translateX(100px) scale(1);opacity:0}}
+        .container{max-width:1300px;margin:0 auto;padding:20px 30px;position:relative;z-index:1}
+        nav{display:flex;justify-content:space-between;align-items:center;padding:15px 30px;background:rgba(13,2,2,0.85);backdrop-filter:blur(20px);border:1px solid rgba(204,0,0,0.2);border-radius:20px;margin-bottom:30px;box-shadow:0 8px 40px rgba(0,0,0,0.6);position:sticky;top:15px;z-index:100}
+        .logo{display:flex;align-items:center;gap:15px;font-size:28px;font-weight:900;text-decoration:none;color:var(--text-light)}
+        .logo-icon{font-size:40px;animation:pulseFire 2s ease-in-out infinite}
+        @keyframes pulseFire{0%,100%{transform:scale(1) rotate(0deg)}50%{transform:scale(1.1) rotate(10deg)}}
+        .logo span{background:linear-gradient(135deg,var(--blood-red),var(--fire-red),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-size:200% 200%;animation:shimmer 3s ease-in-out infinite}
+        @keyframes shimmer{0%,100%{background-posit
+
+
+ion:0% 50%}50%{background-position:100% 50%}}
+        .nav-links{display:flex;gap:8px;flex-wrap:wrap}
+        .nav-links a{color:var(--text-muted);text-decoration:none;padding:10px 20px;border-radius:12px;transition:all .3s;font-weight:500;font-size:15px;display:flex;align-items:center;gap:8px;border:1px solid transparent;cursor:pointer}
+        .nav-links a:hover,.nav-links a.active{color:var(--text-light);background:rgba(204,0,0,0.15);border-color:var(--border-glow);box-shadow:0 0 30px rgba(204,0,0,0.1)}
+        .nav-links a.active{color:var(--fire-red);border-color:var(--blood-red);box-shadow:0 0 40px rgba(204,0,0,0.15)}
+        .nav-links a i{font-size:18px}
+        .burger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px}
+        .burger span{width:30px;height:3px;background:var(--text-light);border-radius:3px;transition:all .3s}
+        .burger.active span:nth-child(1){transform:rotate(45deg) translate(5px,6px)}
+        .burger.active span:nth-child(2){opacity:0}
+        .burger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-6px)}
+        .hero{text-align:center;padding:60px 20px 40px;background:linear-gradient(180deg,rgba(26,5,5,0.6) 0%,transparent 100%);border-radius:30px;margin-bottom:30px;border:1px solid rgba(204,0,0,0.05)}
+        .hero h1{font-size:56px;font-weight:900;margin-bottom:10px;line-height:1.1}
+        .hero h1 span{background:linear-gradient(135deg,var(--blood-red),var(--fire-red),var(--gold));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+        .hero p{font-size:18px;color:var(--text-muted);max-width:600px;margin:0 auto 20px;line-height:1.6}
+        .section{display:none;background:var(--card-bg);backdrop-filter:blur(10px);border:1px solid rgba(204,0,0,0.1);border-radius:24px;padding:40px;margin-bottom:30px;animation:fadeIn .5s ease}
+        .section.active{display:block}
+        @keyframes fadeIn{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+        .section-title{font-size:32px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:15px}
+        .section-title i{color:var(--blood-red)}
+        .section-subtitle{color:var(--text-muted);margin-bottom:30px;font-size:16px}
+        .btn{padding:14px 35px;border:none;border-radius:14px;font-weight:700;font-size:16px;cursor:pointer;transition:all .3s;display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+        .btn-primary{background:linear-gradient(135deg,var(--blood-red),var(--fire-red));color:#fff;box-shadow:0 4px 30px rgba(204,0,0,0.3)}
+        .btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(204,0,0,0.5)}
+        .btn-gold{background:linear-gradient(135deg,var(--gold),#ffb300);color:var(--dark-red);box-shadow:0 4px 30px rgba(255,215,0,0.3)}
+        .btn-gold:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(255,215,0,0.5)}
+        .btn-discord{background:#5865f2;color:#fff;box-shadow:0 4px 30px rgba(88,101,242,0.3)}
+        .btn-discord:hover{transform:translateY(-3px);box-shadow:0 8px 40px rgba(88,101,242,0.5)}
+        .donate-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:20px;margin-bottom:30px}
+        .donate-card{background:rgba(204,0,0,0.05);border:1px solid rgba(204,0,0,0.15);border-radius:16px;padding:25px;transition:all .3s;cursor:pointer}
+        .donate-card:hover{border-color:var(--blood-red);transform:translateY(-5px);box-shadow:0 10px 40px rgba(204,0,0,0.1)}
+        .donate-card .icon{font-size:35px;margin-bottom:10px}
+        .donate-card .name{font-size:18px;font-weight:700;margin-bottom:5px;color:var(--text-light)}
+        .donate-card .price{font-size:22px;font-weight:900;color:var(--gold);margin:8px 0}
+        .donate-card .desc{font-size:13px;color:var(--text-muted);line-height:1.5}
+        .donate-card .badge{display:inline-block;background:rgba(204,0,0,0.2);padding:3px 12px;border-radius:20px;font-size:12px;color:var(--fire-red);margin-to
+
+
+p:8px}
+        .donate-card .contact{font-size:13px;color:var(--gold);margin-top:8px;background:rgba(255,215,0,0.05);padding:6px 12px;border-radius:8px;border:1px solid rgba(255,215,0,0.1)}
+        .special-header{text-align:center;padding:20px 0;margin-bottom:20px;border-bottom:2px solid rgba(204,0,0,0.1)}
+        .special-header .big{font-size:36px;font-weight:900;color:var(--fire-red);text-shadow:0 0 40px rgba(255,34,68,0.2);letter-spacing:3px}
+        .special-header .sub{color:var(--text-muted);font-size:16px;margin-top:5px}
+        .special-header .sub i{color:var(--gold)}
+        .footer{text-align:center;padding:30px 20px;color:var(--text-muted);font-size:14px;border-top:1px solid rgba(204,0,0,0.05);margin-top:20px}
+        .footer .derek{color:var(--gold);font-weight:700;margin-top:8px;font-size:15px;letter-spacing:1px}
+        .footer .derek i{color:var(--fire-red);margin:0 5px}
+        .footer a{color:var(--blood-red);text-decoration:none}
+        .toast{position:fixed;bottom:30px;right:30px;padding:16px 30px;border-radius:14px;background:var(--dark-red);border:1px solid var(--blood-red);color:var(--text-light);font-weight:600;z-index:9999;transform:translateY(100px);opacity:0;transition:all .5s ease;box-shadow:0 10px 40px rgba(0,0,0,0.5)}
+        .toast.show{transform:translateY(0);opacity:1}
+        .toast i{margin-right:10px;color:var(--gold)}
+        max-width:992px{.donate-grid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}.hero h1{font-size:38px}}
+        max-width:768px{.burger{display:flex}.nav-links{display:none;flex-direction:column;width:100%;padding-top:15px;border-top:1px solid rgba(204,0,0,0.1)}.nav-links.open{display:flex}.nav-links a{width:100%;justify-content:center}nav{flex-wrap:wrap}.hero h1{font-size:28px}.section{padding:25px}.section-title{font-size:24px}.container{padding:10px 15px}.donate-card{padding:20px}.special-header .big{font-size:26px}}
+        max-width:480px{.hero h1{font-size:22px}.logo{font-size:20px}.logo-icon{font-size:28px}.btn{padding:12px 20px;font-size:14px;width:100%;justify-content:center}.nav-links a{padding:8px 12px;font-size:13px}.donate-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+    <div class="fire-container"><div class="fire"></div><div class="fire"></div><div class="fire"></div></div>
+    <div class="particles" id="particles"></div>
+    <div class="container">
+        <nav>
+            <a href="#" class="logo" onclick="showSection('home')"><span class="logo-icon">👑</span><span>CITY-GRAD</span></a>
+            <div class="burger" onclick="toggleBurger()"><span></span><span></span><span></span></div>
+            <div class="nav-links" id="navLinks">
+                <a class="active" onclick="showSection('home')"><i class="fas fa-home"></i> Главная</a>
+                <a onclick="showSection('special')"><i class="fas fa-crown"></i> Спец донат</a>
+                <a onclick="showSection('specialfraction')"><i class="fas fa-flag"></i> Спец донат (фракции)</a>
+                <a href="https://discord.gg/mUurUFXS" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+            </div>
+        </nav>
+
+        <!-- ГЛАВНАЯ -->
+        <div id="home" class="section active">
+            <div class="hero">
+                <h1>👑 <span>СПЕЦ ДОНАТ</span></h1>
+                <p>Эксклюзивные возможности для настоящих лидеров CITY-GRAD RP</p>
+                <div style="display:flex;gap:15px;justify-content:center;flex-wrap:wrap">
+                    <a href="#!" class="btn btn-gold" onclick="showSection('special')"><i class="fas fa-crown"></i> Спец донат</a>
+                    <a href="#!" class="btn btn-primary" onclick="showSection('specialfraction')"><i class="fas fa-flag"></i> Для фракций</a>
+                    <a href="https://discord.gg/mUurUFXS" target="_blank" class="btn btn-discord"><i class="fab fa-discord"></i> Discord</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- СПЕЦ ДОНАТ -->
+Discord - Group Chat That’s All Fun & Games
+Discord - Group Chat That’s All Fun & Games
+discord.com
+
+
+<div id="special" class="section">
+            <div class="special-header">
+                <div class="big">👑 СПЕЦ ДОНАТ</div>
+                <div class="sub"><i class="fas fa-skull"></i> Эксклюзивные возможности для игроков <i class="fas fa-skull"></i></div>
+            </div>
+            <div style="background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.1);border-radius:12px;padding:15px;margin-bottom:25px;text-align:center">
+                <div style="color:var(--text-light);font-size:15px"><i class="fab fa-discord" style="color:#5865f2;"></i> Писать по покупке: <strong style="color:var(--gold);">worders0151</strong> / <strong style="color:var(--gold);">abvg</strong> <span style="color:var(--text-muted);font-size:13px;">(в зависимости кто в сети)</span></div>
+            </div>
+            <div class="donate-grid">
+                <div class="donate-card"><div class="icon">👑</div><div class="name">Project team</div><div class="price">50 000 ₽</div><div class="desc">Полный доступ к возможностям сервера</div><span class="badge">🔥 Топ</span></div>
+                <div class="donate-card"><div class="icon">⚔️</div><div class="name">Кастомная профессия</div><div class="price">Цена договорная</div><div class="desc">Уникальная профессия под ваш запрос</div><span class="badge">⭐ Индивидуально</span></div>
+                <div class="donate-card"><div class="icon">🏅</div><div class="name">Кастомная привилегия</div><div class="price">Цена договорная</div><div class="desc">Привилегия с уникальными возможностями</div><span class="badge">⭐ Индивидуально</span></div>
+                <div class="donate-card"><div class="icon">📊</div><div class="name">Наборный ранг</div><div class="price">Цена договорная</div><div class="desc">Зависит от выбранной привилегии</div><span class="badge">💰 Договорная</span></div>
+                <div class="donate-card"><div class="icon">📜</div><div class="name">Исключение из правил</div><div class="price">Цена договорная</div><div class="desc">Распространяется не на все правила</div><span class="badge">⚡ Ограничено</span></div>
+                <div class="donate-card"><div class="icon">🛠️</div><div class="name">Добавить ваш аддон</div><div class="price">от 5 000 ₽</div><div class="desc">Зависит от сложности аддона</div><span class="badge">🔧 Кастомизация</span></div>
+                <div class="donate-card"><div class="icon">👤</div><div class="name">Добавить вашу модельку</div><div class="price">3 500 ₽</div><div class="desc">Зависит от размера модельки</div><span class="badge">🎨 Индивидуально</span></div>
+                <div class="donate-card"><div class="icon">🔫</div><div class="name">Полный доступ к F1</div><div class="price">7 500 ₽</div><div class="desc">Без спавна машин и NPC</div><span class="badge">🔥 Полный доступ</span></div>
+                <div class="donate-card"><div class="icon">🚗</div><div class="name">Доступ к спавну машин</div><div class="price">5 000 ₽</div><div class="desc">Одна машина на весь сервер</div><span class="badge">🚘 Эксклюзив</span></div>
+                <div class="donate-card"><div class="icon">🔫</div><div class="name">Доступ к оружию из F1</div><div class="price">3 000 ₽</div><span class="badge">💪 Арсенал</span></div>
+                <div class="donate-card"><div class="icon">💊</div><div class="name">Доступ к Fury-13 и медицине</div><div class="price">3 000 ₽</div><div class="desc">До 3 шт., КД — 10 минут</div><span class="badge">⚡ Ограничено</span></div>
+                <div class="donate-card"><div class="icon">💣</div><div class="name">Доступ к гранатам из F1</div><div class="price">2 500 ₽</div><span class="badge">💥 Опасно</span></div>
+                <div class="donate-card"><div class="icon">🛡️</div><div class="name">Доступ к броне из F1</div><div class="price">2 350 ₽</div><span class="badge">🛡️ Защита</span></div>
+                <div class="donate-card"><div class="icon">⚔️</div><div class="name">Личное оружие/предмет при спав
+
+
+не</div><div class="price">от 1 500 ₽</div><span class="badge">🔫 Индивидуально</span></div>
+            </div>
+            <div style="background:rgba(255,34,68,0.05);border:2px solid var(--fire-red);border-radius:12px;padding:20px;text-align:center;margin-top:20px">
+                <div style="color:var(--fire-red);font-size:16px;font-weight:700"><i class="fas fa-exclamation-triangle"></i> ВАЖНО</div>
+                <div style="color:var(--text-muted);font-size:14px;margin-top:5px">Писать <strong style="color:var(--gold);">worders0151</strong> или <strong style="color:var(--gold);">abvg</strong> в Discord</div>
+            </div>
+        </div>
+
+        <!-- СПЕЦ ДОНАТ ДЛЯ ФРАКЦИЙ -->
+        <div id="specialfraction" class="section">
+            <div class="special-header">
+                <div class="big">🏴 СПЕЦ ДОНАТ (ФРАКЦИИ)</div>
+                <div class="sub"><i class="fas fa-skull"></i> Эксклюзив для организаций <i class="fas fa-skull"></i></div>
+            </div>
+            <div style="background:rgba(255,215,0,0.05);border:1px solid rgba(255,215,0,0.1);border-radius:12px;padding:15px;margin-bottom:25px;text-align:center">
+                <div style="color:var(--text-light);font-size:15px"><i class="fab fa-discord" style="color:#5865f2;"></i> Писать по покупке: <strong style="color:var(--gold);">.s1xi</strong> / <strong style="color:var(--gold);">worders0151</strong> / <strong style="color:var(--gold);">abvg</strong> <span style="color:var(--text-muted);font-size:13px;">(в зависимости кто в сети)</span></div>
+            </div>
+            <div class="donate-grid">
+                <div class="donate-card"><div class="icon">🌐</div><div class="name">Кастомный сайт для фракции</div><div class="price">от 1 000 ₽</div><div class="desc">С возможностью заявок. Писать <strong style="color:var(--gold);">abvg</strong></div><span class="badge">💻 Свой сайт</span></div>
+                <div class="donate-card"><div class="icon">🏗️</div><div class="name">Здание фракции</div><div class="price">Цена договорная</div><div class="desc">Личное здание на сервере. Писать <strong style="color:var(--gold);">.s1xi</strong> / <strong style="color:var(--gold);">worders0151</strong></div><span class="badge">🏚️ Личное</span></div>
+                <div class="donate-card"><div class="icon">🎗️</div><div class="name">Кастомная повязка с символом фракции</div><div class="price">от 1 500 ₽</div><div class="desc">Писать <strong style="color:var(--gold);">worders0151</strong> / <strong style="color:var(--gold);">abvg</strong></div><span class="badge">🎖️ Символика</span></div>
+                <div class="donate-card"><div class="icon">👕</div><div class="name">Кастомная одежда для фракции</div><div class="price">от 1 000 ₽</div><div class="desc">Писать <strong style="color:var(--gold);">worders0151</strong> / <strong style="color:var(--gold);">abvg</strong></div><span class="badge">👔 Униформа</span></div>
+                <div class="donate-card"><div class="icon">👤</div><div class="name">Кастомная профессия для фракции</div><div class="price">Цена договорная</div><div class="desc">С личным оружием при спавне. Писать <strong style="color:var(--gold);">worders0151</strong> / <strong style="color:var(--gold);">abvg</strong></div><span class="badge">⭐ Индивидуально</span></div>
+                <div class="donate-card"><div class="icon">🎨</div><div class="name">Граффити на карте</div><div class="price">от 750 ₽</div><div class="desc">Макс 10 на карту. Цена договорная. Писать <strong style="color:var(--gold);">.s1xi</strong> / <strong style="color:var(--gold);">worders0151</strong></div><span class="badge">🎨 Арт</span></div>
+                <div class="donate-card"><div class="icon">🎵</div><div class="name">Звуковые фразы для организации</div><div class="price">Цена договорная</div><div class="desc">До 3 фраз. Вы выбираете голос и фразу. Писать <strong style="color:var(--gold);">worders0151</strong> / <strong style="color:var(--gold);">abvg<
+
+
+/strong></div><span class="badge">🔊 Уникально</span></div>
+            </div>
+            <div style="background:rgba(255,34,68,0.05);border:2px solid var(--fire-red);border-radius:12px;padding:20px;text-align:center;margin-top:20px">
+                <div style="color:var(--fire-red);font-size:16px;font-weight:700"><i class="fas fa-exclamation-triangle"></i> ВАЖНО</div>
+                <div style="color:var(--text-muted);font-size:14px;margin-top:5px">Писать <strong style="color:var(--gold);">.s1xi</strong>, <strong style="color:var(--gold);">worders0151</strong> или <strong style="color:var(--gold);">abvg</strong> в Discord</div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>👑 <strong>CITY-GRAD RP — СПЕЦ ДОНАТ</strong></p>
+            <div class="derek"><i class="fas fa-heart"></i> сделано Derek(ом) с любовью <i class="fas fa-heart"></i></div>
+            <p style="margin-top:10px;font-size:12px"><a href="#" onclick="showSection('home')">На главную</a></p>
+        </div>
+    </div>
+
+    <div class="toast" id="toast"><i class="fas fa-check-circle"></i> <span id="toastMessage">Успешно!</span></div>
+
+    <script>
+        function toggleBurger(){document.querySelector('.burger').classList.toggle('active');document.getElementById('navLinks').classList.toggle('open')}
+        function showSection(id){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));document.querySelectorAll('.nav-links a').forEach(a=>{if(a.textContent.trim()===document.getElementById(id).querySelector('.section-title')?.textContent?.trim()||a.textContent.trim()==='Главная'&&id==='home'){a.classList.add('active')}});document.querySelector('.burger').classList.remove('active');document.getElementById('navLinks').classList.remove('open');window.scrollTo({top:0,behavior:'smooth'})}
+        (function createParticles(){const container=document.getElementById('particles');for(let i=0;i<50;i++){const p=document.createElement('div');p.className='particle';p.style.left=Math.random()*100+'%';p.style.width=(2+Math.random()*3)+'px';p.style.height=p.style.width;p.style.animationDuration=(10+Math.random()*20)+'s';p.style.animationDelay=(Math.random()*20)+'s';container.appendChild(p)}})();
+        document.addEventListener('DOMContentLoaded',function(){showSection('home')});
+    </script>
+</body>
+</html>
+
+
+
+
